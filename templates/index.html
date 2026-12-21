@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A student graph theory project demonstrating Dijkstra's shortest path algorithm on a simplified Barcelona Metro network.">
+  <title>Barcelona Metro | Route Finder</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">M</span><span>BARCELONA <small>METRO NETWORK</small></span></a>
+    <nav><a href="#finder">Route finder</a><a href="#network">Network map</a><a href="#analysis">Graph analysis</a></nav>
+    <span class="project-tag">BIC10103 · GRAPH THEORY</span>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy"><p class="eyebrow">SPAIN · PUBLIC TRANSPORT NETWORK</p><h1>Find the <em>shortest</em><br>way through Barcelona.</h1><p class="hero-text">Explore a simplified 12-station Barcelona Metro model and see how Dijkstra’s algorithm identifies an optimal route.</p><a class="primary-link" href="#finder">Plan a journey <span>↗</span></a></div>
+      <div class="hero-art" aria-label="Decorative metro network illustration"><div class="art-label">METRO SYSTEM <b>BCN</b></div><div class="art-lines"><i class="line-red"></i><i class="line-blue"></i><i class="line-green"></i><i class="line-yellow"></i><i class="line-purple"></i><b class="station-dot d1"></b><b class="station-dot d2"></b><b class="station-dot d3"></b><b class="station-dot d4"></b><b class="station-dot d5"></b></div><div class="art-bottom">12 STATIONS <span>•</span> 17 CONNECTIONS <span>•</span> 5 METRO LINES</div></div>
+    </section>
+
+    <section class="stats" aria-label="Network overview"><div><strong>12</strong><span>Stations / vertices</span></div><div><strong>17</strong><span>Connections / edges</span></div><div><strong>5</strong><span>Metro lines represented</span></div><div><strong>25.8%</strong><span>Graph density</span></div></section>
+
+    <section class="section finder-section" id="finder">
+      <div class="section-heading"><div><p class="eyebrow">ROUTE PLANNING</p><h2>Where would you like to go?</h2></div><span class="algorithm-pill"><span></span> DIJKSTRA’S ALGORITHM</span></div>
+      <div class="finder-card">
+        <div class="form-area">
+          <label for="start">STARTING STATION</label><select id="start"><option value="">Choose departure station</option>{{STATION_OPTIONS}}</select>
+          <button class="swap" id="swap" type="button" aria-label="Swap stations">⇅</button>
+          <label for="destination">DESTINATION</label><select id="destination"><option value="">Choose destination station</option>{{STATION_OPTIONS}}</select>
+          <label for="metric">OPTIMISE ROUTE BY</label><select id="metric"><option value="time">Shortest travel time</option><option value="distance">Shortest distance</option></select>
+          <button class="find-button" id="find" type="button">Find shortest route <span>→</span></button>
+          <p class="form-note">Calculations use the assumed weights documented in the project report.</p>
+        </div>
+        <div class="result-area" id="result" aria-live="polite"><div class="empty-icon">↗</div><h3>Your route will appear here</h3><p>Select two stations to calculate the optimal path using Dijkstra’s algorithm.</p><div class="mini-route"><span></span><span></span><span></span><span></span><span></span></div></div>
+      </div>
+    </section>
+
+    <section class="section map-section" id="network">
+      <div class="section-heading"><div><p class="eyebrow">NETWORK VISUALISATION</p><h2>Barcelona Metro graph</h2><p class="section-subtitle">A schematic graph of the 12 selected stations and 17 weighted connections.</p></div><span class="map-note">NOT GEOGRAPHICALLY SCALED</span></div>
+      <div class="map-card"><div class="map-legend"><span><i class="red"></i>L1</span><span><i class="purple"></i>L2</span><span><i class="green"></i>L3</span><span><i class="yellow"></i>L4</span><span><i class="blue"></i>L5</span></div><svg id="metro-map" viewBox="0 0 900 470" role="img" aria-label="Schematic Barcelona Metro graph"></svg><div class="map-caption">Each circle represents a station. Edge labels show assumed travel time in minutes.</div></div>
+    </section>
+
+    <section class="section analysis-section" id="analysis">
+      <div class="section-heading"><div><p class="eyebrow">GRAPH THEORY INSIGHTS</p><h2>Understand the network</h2></div></div>
+      <div class="analysis-grid"><article class="analysis-card"><span class="card-kicker">MOST CONNECTED STATION</span><h3 id="hub-name">Passeig de Gràcia</h3><strong id="hub-degree">6 <small>connections</small></strong><p>The station with the highest degree in this selected graph.</p></article><article class="analysis-card"><span class="card-kicker">ARTICULATION POINT</span><h3 id="cut-name">Urquinaona</h3><strong>1 <small>critical vertex</small></strong><p>Removing this vertex separates the reduced graph into three components.</p></article><article class="analysis-card"><span class="card-kicker">NETWORK CONNECTIVITY</span><h3>Connected graph</h3><strong id="component-count">1 <small>component</small></strong><p>Every selected station can reach every other station in the baseline model.</p></article></div>
+      <div class="method-note"><b>Methodology note</b><p>Station topology is based on the project’s cited TMB maps. Edge travel times and distances are assumed academic inputs, not verified live timetable or measured track data. Transfer walking and waiting times are excluded. The displayed fare is the report’s €2.90 single-ticket scenario.</p></div>
+    </section>
+  </main>
+  <footer><span>BARCELONA METRO GRAPH THEORY PROJECT</span><span>BIC10103 · DISCRETE STRUCTURE</span></footer>
+  <script src="/static/app.js"></script>
+</body></html>
