@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 import json
 from math import isinf
+import os
 
 from barcelona_metro_analysis import STATIONS, EDGES, graph, all_shortest_paths, route_details, analyse
 
@@ -110,10 +111,11 @@ class MetroHandler(BaseHTTPRequestHandler):
 
 
 if __name__ == '__main__':
-    host, port = '127.0.0.1', 5000
+    host = '0.0.0.0'
+    port = int(os.environ.get('PORT', '5000'))
     server = ThreadingHTTPServer((host, port), MetroHandler)
     print('Barcelona Metro Route Finder is running.')
-    print(f'Open http://{host}:{port} in your browser.')
+    print(f'Listening on {host}:{port}.')
     print('Press Ctrl+C to stop the website.')
     try:
         server.serve_forever()

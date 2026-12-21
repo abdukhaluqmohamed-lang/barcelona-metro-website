@@ -1,1 +1,1 @@
-No third-party packages required. Uses Python standard library only.
+# This project uses only Python standard-library modules; no pip packages are required.

@@ -1,3 +1,5 @@
 __pycache__/
 *.py[cod]
-
+analysis_results.json
+.venv/
+venv/
